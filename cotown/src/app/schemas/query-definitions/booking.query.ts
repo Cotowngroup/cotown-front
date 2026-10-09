@@ -88,6 +88,7 @@ query BookingList([[params]]) {
 export const BOOKING_UPDATE = `mutation(
   $id: Int!
   $status: Auxiliar_Booking_statusEnumType!
+  $checkinreq: Boolean!
   $checkinroomok: Boolean!
   $checkinkeysok: Boolean!
   $checkinkeylessok: Boolean!
@@ -102,6 +103,7 @@ export const BOOKING_UPDATE = `mutation(
   data: Booking_BookingUpdate( where: { id: { EQ: $id } }
     entity:{
       Status: $status
+      Check_in_req: $checkinreq
       Check_in_room_ok: $checkinroomok
       Check_in_keys_ok: $checkinkeysok
       Check_in_keyless_ok: $checkinkeylessok
@@ -120,6 +122,7 @@ export const BOOKING_GROUP_UPDATE = `mutation(
   $line: Int!
   $status: Auxiliar_Rooming_statusEnumType
   $checkin: Boolean!
+  $checkinreq: Boolean!
   $checkinroomok: Boolean!
   $checkinkeysok: Boolean!
   $checkinkeylessok: Boolean!
@@ -133,6 +136,7 @@ export const BOOKING_GROUP_UPDATE = `mutation(
     entity:{
       Status: $status
       Check_in_ok: $checkin
+      Check_in_req: $checkinreq
       Check_in_room_ok: $checkinroomok
       Check_in_keys_ok: $checkinkeysok
       Check_in_keyless_ok: $checkinkeylessok

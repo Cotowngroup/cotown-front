@@ -100,6 +100,7 @@ export class OperationsDashboardComponent implements OnInit {
     { key:"Contract_ok",           value:"Contrato firmado",   sort:"", type: "check",  filter: ["nextin","checkin"] },
     { key:"Check_in_payed",        value:"Check-in pagado",    sort:"", type: "check",  filter: ["nextin","checkin"] },
     { key:"Check_in_notice_ok",    value:"Aviso comp.",        sort:"", type: "check",  filter: ["nextin","checkin"] },
+    { key:"Check_in_req",          value:"Check-in solicitado", sort:"", type: "bool",  filter: ["nextin","checkin"] },
     { key:"Check_in_room_ok",      value:"Limpieza ok",        sort:"", type: "bool",   filter: ["nextin","checkin"] },
     { key:"Check_in_keys_ok",      value:"Llaves ok",          sort:"", type: "bool",   filter: ["nextin","checkin"] },
     { key:"Check_in_keyless_ok",   value:"Keyless ok",         sort:"", type: "bool",   filter: ["nextin","checkin"] },
@@ -306,6 +307,7 @@ export class OperationsDashboardComponent implements OnInit {
           "Contract_ok": o.Contract_status === "completed",
           "Check_in_payed": o.Payment_id ? o.Payment_date != null : null,
           "Check_in_notice_ok": o.Check_in_notice_ok,
+          "Check_in_req": [!!o.Check_in_req, !!o.Check_in_req],
           "Check_in_room_ok": [o.Check_in_room_ok, o.Check_in_room_ok],
           "Check_in_keys_ok": [o.Check_in_keys_ok, o.Check_in_keys_ok],
           "Check_in_keyless_ok": [o.Check_in_keyless_ok, o.Check_in_keyless_ok],
@@ -497,6 +499,7 @@ export class OperationsDashboardComponent implements OnInit {
   emitCheck(event: MatCheckboxChange, key: string, row: any) {
     row[key][0] = event.checked;
     row["Changed"] = false;
+    if (row["Check_in_req"][0]          != row["Check_in_req"][1])          row["Changed"] = true;
     if (row["Check_in_room_ok"][0]      != row["Check_in_room_ok"][1])      row["Changed"] = true;
     if (row["Check_in_keys_ok"][0]      != row["Check_in_keys_ok"][1])      row["Changed"] = true;
     if (row["Check_in_keyless_ok"][0]   != row["Check_in_keyless_ok"][1])   row["Changed"] = true;
@@ -538,6 +541,7 @@ export class OperationsDashboardComponent implements OnInit {
       line: row.Line,
       status: row["Status"],
       checkin: row.Check_in[0],
+      checkinreq: row.Check_in_req[0] ?? false,
       checkinroomok: row.Check_in_room_ok[0],
       checkinkeysok: row.Check_in_keys_ok[0],
       checkinkeylessok: row.Check_in_keyless_ok[0],
@@ -557,6 +561,7 @@ export class OperationsDashboardComponent implements OnInit {
       next: (res) => {
         this.isLoading = false;
         row["Check_in"][1]             = row["Check_in"][0];
+        row["Check_in_req"][1]         = row["Check_in_req"][0];
         row["Check_in_room_ok"][1]     = row["Check_in_room_ok"][0];
         row["Check_in_keys_ok"][1]     = row["Check_in_keys_ok"][0];
         row["Check_in_keyless_ok"][1]  = row["Check_in_keyless_ok"][0];
